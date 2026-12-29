@@ -26,61 +26,167 @@ function limpiarEscena() {
     document.getElementById("scene-container").innerHTML = "";
 }
 
-// REALIDAD AUMENTADA
+// REALIDAD AUMENTADA MEJORADA
 
 async function mostrarAR() {
     mostrarSeccion(
-        "Realidad Aumentada",
-        "Enfoca la cámara hacia tu tarjeta de presentación."
+        "Mi presentación en realidad aumentada",
+        "Apunta la cámara hacia mi tarjeta y descubre mi presentación interactiva."
     );
 
     const contenedor = document.getElementById("scene-container");
     limpiarEscena();
 
+    actualizarEstado("Iniciando cámara. Enfoca tu tarjeta...");
+
     contenedor.innerHTML = `
         <a-scene
             id="escena-ar"
+            embedded
             mindar-image="imageTargetSrc: ./targets/tarjeta.mind; autoStart: false;"
             color-space="sRGB"
-            renderer="colorManagement: true"
+            renderer="colorManagement: true; physicallyCorrectLights: true"
             vr-mode-ui="enabled: false">
 
-            <a-camera position="0 0 0"
+            <a-camera
+                position="0 0 0"
                 look-controls="enabled: false">
             </a-camera>
 
             <a-entity mindar-image-target="targetIndex: 0">
 
+                <!-- PANEL PRINCIPAL -->
                 <a-plane
-                    position="0 0 0"
-                    width="1.1"
-                    height="0.65"
-                    color="#102e55">
+                    position="0 0.03 0.04"
+                    width="1.35"
+                    height="0.82"
+                    material="shader: flat; color: #071a35; opacity: 0.96">
                 </a-plane>
 
+                <!-- BORDES DORADOS -->
+                <a-box position="0 0.45 0.055"
+                    width="1.35" height="0.018" depth="0.015"
+                    color="#e6c77b">
+                </a-box>
+
+                <a-box position="0 -0.38 0.055"
+                    width="1.35" height="0.018" depth="0.015"
+                    color="#e6c77b">
+                </a-box>
+
+                <a-box position="-0.67 0.03 0.055"
+                    width="0.018" height="0.82" depth="0.015"
+                    color="#e6c77b">
+                </a-box>
+
+                <a-box position="0.67 0.03 0.055"
+                    width="0.018" height="0.82" depth="0.015"
+                    color="#e6c77b">
+                </a-box>
+
+                <!-- NOMBRE -->
                 <a-text
                     value="AYLEEN SANMIGUEL"
-                    position="0 0.12 0.03"
+                    position="0 0.27 0.09"
                     align="center"
                     color="#ffffff"
-                    width="1.8">
+                    width="2.1"
+                    wrap-count="24">
                 </a-text>
 
+                <!-- LINEA DECORATIVA -->
+                <a-box
+                    position="0 0.17 0.09"
+                    width="0.55"
+                    height="0.008"
+                    depth="0.008"
+                    color="#e6c77b">
+                </a-box>
+
+                <!-- PROFESION -->
                 <a-text
-                    value="MI TARJETA DIGITAL"
-                    position="0 -0.02 0.03"
+                    value="TECNOLOGIA DE LA INFORMACION"
+                    position="0 0.04 0.09"
                     align="center"
                     color="#e6c77b"
-                    width="1.5">
+                    width="1.65"
+                    wrap-count="30">
                 </a-text>
 
+                <!-- PRESENTACION -->
                 <a-text
-                    value="Bienvenido a mi presentacion"
-                    position="0 -0.14 0.03"
+                    value="Innovacion | Tecnologia | Creatividad"
+                    position="0 -0.10 0.09"
                     align="center"
                     color="#ffffff"
-                    width="1.5">
+                    width="1.55"
+                    wrap-count="35">
                 </a-text>
+
+                <!-- MENSAJE -->
+                <a-text
+                    value="Bienvenido a mi espacio digital"
+                    position="0 -0.25 0.09"
+                    align="center"
+                    color="#b9d8ff"
+                    width="1.45"
+                    wrap-count="32">
+                </a-text>
+
+                <!-- ELEMENTO 3D IZQUIERDO -->
+                <a-torus
+                    position="-0.76 0.30 0.12"
+                    radius="0.10"
+                    radius-tubular="0.012"
+                    color="#168cff"
+                    animation="property: rotation; to: 0 360 360; loop: true; dur: 5000">
+                </a-torus>
+
+                <a-sphere
+                    position="-0.76 -0.18 0.13"
+                    radius="0.045"
+                    color="#e6c77b"
+                    animation="property: position; to: -0.76 -0.10 0.13; dir: alternate; loop: true; dur: 1800">
+                </a-sphere>
+
+                <!-- ELEMENTO 3D DERECHO -->
+                <a-torus
+                    position="0.76 0.30 0.12"
+                    radius="0.10"
+                    radius-tubular="0.012"
+                    color="#e6c77b"
+                    animation="property: rotation; to: 360 0 360; loop: true; dur: 6000">
+                </a-torus>
+
+                <a-sphere
+                    position="0.76 -0.18 0.13"
+                    radius="0.045"
+                    color="#168cff"
+                    animation="property: position; to: 0.76 -0.10 0.13; dir: alternate; loop: true; dur: 2200">
+                </a-sphere>
+
+                <!-- PARTICULAS DECORATIVAS -->
+                <a-sphere position="-0.48 0.55 0.12"
+                    radius="0.018" color="#ffffff">
+                </a-sphere>
+
+                <a-sphere position="0.48 0.55 0.12"
+                    radius="0.018" color="#168cff">
+                </a-sphere>
+
+                <a-sphere position="-0.48 -0.48 0.12"
+                    radius="0.018" color="#e6c77b">
+                </a-sphere>
+
+                <a-sphere position="0.48 -0.48 0.12"
+                    radius="0.018" color="#ffffff">
+                </a-sphere>
+
+                <!-- ANIMACION DEL PANEL -->
+                <a-entity
+                    position="0 0 0"
+                    animation__float="property: position; from: 0 0 0; to: 0 0.035 0; dir: alternate; loop: true; dur: 2500; easing: easeInOutSine">
+                </a-entity>
 
             </a-entity>
         </a-scene>
@@ -92,19 +198,24 @@ async function mostrarAR() {
         try {
             sistemaAR = escena.systems["mindar-image-system"];
             await sistemaAR.start();
-            actualizarEstado("Cámara activa. Enfoca tu tarjeta.");
+            actualizarEstado("Camara activa. Enfoca tu tarjeta para descubrir la experiencia.");
         } catch (error) {
             console.error(error);
-            actualizarEstado("No se pudo iniciar la cámara.");
+            actualizarEstado("No se pudo iniciar la camara. Revisa los permisos.");
         }
     });
 
     escena.addEventListener("targetFound", () => {
-        actualizarEstado("¡Tarjeta reconocida!");
+        actualizarEstado("¡Tarjeta reconocida! Bienvenido a mi presentacion.");
+    });
+
+    escena.addEventListener("targetLost", () => {
+        actualizarEstado("Tarjeta fuera de vista. Vuelve a enfocarla.");
     });
 }
 
 // REALIDAD VIRTUAL
+// Se conserva la experiencia VR anterior.
 
 function mostrarVR() {
     mostrarSeccion(
@@ -129,7 +240,6 @@ function mostrarVR() {
                      src="./imagenes/tarjeta-ayleen.png">
             </a-assets>
 
-            <!-- ILUMINACION -->
             <a-entity light="type: ambient; intensity: 1.2"></a-entity>
 
             <a-entity
@@ -142,7 +252,6 @@ function mostrarVR() {
                 position="0 3 -3">
             </a-entity>
 
-            <!-- AMBIENTE -->
             <a-sky color="#07152b"></a-sky>
 
             <a-plane
@@ -153,7 +262,6 @@ function mostrarVR() {
                 color="#10213c">
             </a-plane>
 
-            <!-- TITULO -->
             <a-text
                 value="BIENVENIDO A MI ESPACIO VIRTUAL"
                 position="0 3.2 -4"
@@ -170,7 +278,6 @@ function mostrarVR() {
                 width="5">
             </a-text>
 
-            <!-- TARJETA PRINCIPAL -->
             <a-box
                 position="0 1.7 -3.5"
                 width="3.7"
@@ -186,7 +293,6 @@ function mostrarVR() {
                 material="shader: flat; src: #mi-tarjeta; side: double">
             </a-plane>
 
-            <!-- PANEL IZQUIERDO -->
             <a-box
                 position="-2.7 1.6 -3.5"
                 width="1.8"
@@ -211,7 +317,6 @@ function mostrarVR() {
                 width="1.6">
             </a-text>
 
-            <!-- PANEL DERECHO -->
             <a-box
                 position="2.7 1.6 -3.5"
                 width="1.8"
@@ -236,7 +341,6 @@ function mostrarVR() {
                 width="1.6">
             </a-text>
 
-            <!-- DECORACION -->
             <a-torus
                 position="0 0.1 -3"
                 rotation="90 0 0"
@@ -259,7 +363,6 @@ function mostrarVR() {
                 animation="property: position; to: 3.8 3 -4; dir: alternate; loop: true; dur: 3000">
             </a-sphere>
 
-            <!-- CAMARA -->
             <a-entity position="0 1.6 0">
                 <a-camera look-controls wasd-controls></a-camera>
             </a-entity>
