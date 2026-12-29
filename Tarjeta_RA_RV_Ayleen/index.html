@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta Digital AR/VR - Ayleen Sanmiguel</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>AYLEEN SANMIGUEL</h1>
+        <p>Mi tarjeta digital interactiva</p>
+    </header>
+
+    <main>
+
+        <section id="presentation-section">
+            <h2>Bienvenido a mi tarjeta digital</h2>
+
+            <p>
+                Conoce mi presentación mediante experiencias
+                de realidad aumentada y realidad virtual.
+            </p>
+
+            <div class="buttons">
+                <button onclick="mostrarAR()">Realidad Aumentada</button>
+                <button onclick="mostrarVR()">Realidad Virtual</button>
+            </div>
+
+            <div class="card-preview">
+                <img
+                    src="imagenes/tarjeta-ayleen.png"
+                    alt="Tarjeta de presentación de Ayleen">
+            </div>
+        </section>
+
+        <section id="experience-section" class="hidden">
+
+            <h2 id="experience-title">Experiencia digital</h2>
+
+            <p id="experience-description"></p>
+
+            <p id="experience-status">
+                Preparando experiencia...
+            </p>
+
+            <div id="scene-container"></div>
+
+            <button class="back-button" onclick="cerrarExperiencias()">
+                Volver al inicio
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Ayleen Sanmiguel | Tarjeta digital AR/VR</p>
+    </footer>
+
+</body>
+</html>
